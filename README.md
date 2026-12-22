@@ -4,7 +4,7 @@
 
 Das Gerät ist für den Einbau in einen kleinen vorhandenen Aschenbecher-Schacht eines historischen Fiat 500 gedacht. Die Konstruktion kann auch als Ausgangspunkt für andere kompakte Einbauten dienen.
 
-> **Projektstatus (November 2026):** CAD-Modelle, der yoRadio-basierte Firmware-Quellcode und erste Unterlagen zur Leiterplattenentwicklung sind im Repository vorhanden. Die Elektronik läuft bisher als verdrahteter ESP32-S3-DevKit-Prototyp. Die Dateien in `layout/` sind **DRAFT** und ausdrücklich noch nicht zur Fertigung freigegeben.
+> **Projektstatus (November 2026):** CAD-Modelle, der yoRadio-basierte Firmware-Quellcode und erste Unterlagen zur Leiterplattenentwicklung sind im Repository vorhanden. Die Elektronik läuft bisher als verdrahteter ESP32-S3-DevKit-Prototyp. Die Trägerplatine ist seit 22.12.2026 in v03 geroutet und DRC-geprüft (siehe [`layout/kicad/STATUS_v03.md`](layout/kicad/STATUS_v03.md)); mechanische Passproben (1:1-Ausdruck, DAC-Modul) stehen noch aus.
 
 ## Konzept
 
@@ -96,7 +96,7 @@ Die Skala ist als **statisches Designmotiv** vorgesehen. Der Zeiger bewegt sich 
 
 ## PCB-Entwicklung (DRAFT)
 
-Unter [layout](layout/) liegen erste Arbeitsdateien zur eigenen Leiterplatte: vorläufige Netzliste, GPIO-Pinmapping, Stückliste, KiCad-Vorbereitungstabellen, Bauteilhinweise und ein Layout-Leitfaden. Diese Unterlagen sind **noch kein vollständiger KiCad-Schaltplan** und nicht zur Produktion freigegeben.
+Unter [layout](layout/) liegen erste Arbeitsdateien zur eigenen Leiterplatte: vorläufige Netzliste, GPIO-Pinmapping, Stückliste, KiCad-Vorbereitungstabellen, Bauteilhinweise und ein Layout-Leitfaden. Die geroutete Trägerplatine liegt als `layout/kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb` vor (DRC: 0 Fehler, 0 unverbundene Netze, Gerber in `layout/kicad/gerber_v03/`); vor der Bestellung bleiben die mechanischen Passproben laut `STATUS_v03.md` zu prüfen.
 
 Für die Platine ist ein ESP32-S3-WROOM-1-Modul statt des bisherigen DevBoards vorgesehen. Vor der Umsetzung sind insbesondere die tatsächlichen SPI-Leitungen, die Versorgung von Display/DAC/Verstärker, USB-Programmierung, Boot-/Reset-Schaltung, Antennenfreiraum und die mechanischen Einbaumaße zu klären.
 

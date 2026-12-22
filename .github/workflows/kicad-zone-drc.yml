@@ -1,62 +1,50 @@
-name: KiCad zone fill and DRC (draft)
+name: KiCad DRC (v03 carrier board)
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'layout/kicad/fiat_mini_radio_carrier_v02_encoder_near_esp_DRAFT.kicad_pcb'
-      - 'layout/kicad/fill_zones.py'
+      - 'layout/kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb'
+      - 'layout/kicad/tools/**'
       - '.github/workflows/kicad-zone-drc.yml'
 
 jobs:
-  verify-pcb:
+  drc:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad and pcbnew
+
+      - name: Install KiCad 10
         run: |
           sudo apt-get update
           sudo apt-get install -y software-properties-common
-          sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+          sudo add-apt-repository -y ppa:kicad/kicad-10.0-releases
           sudo apt-get update
-          apt-cache policy kicad
           sudo apt-get install -y kicad
-          # Never silently run KiCad 7 from the Ubuntu repository.
-          KICAD_MAJOR="$(kicad-cli version | cut -d. -f1)"
-          if [ "$KICAD_MAJOR" -lt 9 ]; then
-            echo "::error::KiCad 9+ required; installed $(kicad-cli version)"
-            exit 1
-          fi
           kicad-cli version
-          /usr/bin/python3 -c 'import pcbnew; print("pcbnew loaded:", pcbnew.Version())'
-      - name: Fill GND zone using KiCad
+
+      - name: Run KiCad DRC (fails on errors or unconnected items)
         run: |
-          mkdir -p build/kicad
-          /usr/bin/python3 layout/kicad/fill_zones.py \
-            layout/kicad/fiat_mini_radio_carrier_v02_encoder_near_esp_DRAFT.kicad_pcb \
-            build/kicad/fiat_mini_radio_carrier_v02_filled_DRAFT.kicad_pcb
-      - name: Run KiCad DRC
-        id: drc
-        continue-on-error: true
-        run: |
-          kicad-cli pcb drc \
-            --output build/kicad/drc_report.txt \
-            build/kicad/fiat_mini_radio_carrier_v02_filled_DRAFT.kicad_pcb
+          mkdir -p build
+          kicad-cli pcb drc --format report \
+            --severity-error \
+            --exit-code-violations \
+            --output build/drc_v03_report.txt \
+            layout/kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb
+
       - name: Show DRC summary
         if: always()
         run: |
-          if test -f build/kicad/drc_report.txt; then
-            head -n 100 build/kicad/drc_report.txt
+          if test -f build/drc_v03_report.txt; then
+            cat build/drc_v03_report.txt
           else
             echo 'No DRC report produced'
           fi
-      - name: Upload filled PCB and DRC report
+
+      - name: Upload DRC report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: piper32-v02-filled-pcb-and-drc
-          path: build/kicad/
+          name: piper32-v03-drc-report
+          path: build/drc_v03_report.txt
           if-no-files-found: warn
-      - name: Fail if DRC failed
-        if: steps.drc.outcome == 'failure'
-        run: exit 1

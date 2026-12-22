@@ -1,6 +1,8 @@
-# PipER32 – PCB-Layout – DRAFT v0.4: rein passive Trägerplatine
+# PipER32 – PCB-Layout – v03: rein passive Trägerplatine (geroutet, DRC-geprüft)
 
-**Ziel:** So einfach wie möglich. Die Platine enthält **keine aktiven Komponenten** und keine eigenen Widerstände, Spannungsregler, USB-Buchsen oder Taster. **Noch nicht fertigungsreif.**
+**Ziel:** So einfach wie möglich. Die Platine enthält **keine aktiven Komponenten** und keine eigenen Widerstände, Spannungsregler, USB-Buchsen oder Taster.
+
+**Stand 22.12.2026:** Die geroutete und DRC-geprüfte Version liegt in [`kicad/STATUS_v03.md`](kicad/STATUS_v03.md) (`fiat_mini_radio_carrier_v03_routed.kicad_pcb`, Gerber in `kicad/gerber_v03/`). KiCad-DRC: 0 Fehler, 0 unverbundene Netze. Offen bleiben nur die mechanischen Passproben (1:1-Ausdruck, DAC-Modul, Kabel).
 
 ## Mechanische Zielgröße
 - **PCB-Zielmaß: 70 × 70 mm** (Nutzerwunsch, noch nicht auf Passform verifiziert).
@@ -37,6 +39,9 @@ Keine Verstärkerschaltung. Audioausgänge bleiben zunächst am vorhandenen DAC-
 | ST7789 | SCLK, MOSI | noch mit tatsächlich genutztem SPI2/HSPI-Core abgleichen |
 
 ## Dateien
+- [`kicad/STATUS_v03.md`](kicad/STATUS_v03.md) – **aktueller Stand**: Routing, DRC, Bestellangaben, offene mechanische Punkte
+- [`kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb`](kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb) – finale Platine (70 × 70 mm)
+- [`kicad/gerber_v03/`](kicad/gerber_v03/) – Fertigungsdaten (Gerber + Excellon)
 - [schaltplan_v02.md](schaltplan_v02.md) – ältere Architekturübersicht, teils überholt; **diese README v0.4 hat Vorrang**
 - [pcm5100_module.md](pcm5100_module.md) – DAC-Modul und Pinfolge
 - [pin_mapping.csv](pin_mapping.csv) – Firmwarebelegung
