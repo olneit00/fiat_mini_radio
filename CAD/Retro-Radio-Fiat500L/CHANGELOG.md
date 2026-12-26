@@ -45,3 +45,25 @@ rib_pitch 2,5, rib_depth 0,6, trim 2, screw 3, insert 4,2, clearance 0,25.
    (Adapter würde bis X = 56,5 ragen) → Adapterplatine Rev 2 (Encoder mittiger, Stecker zur Mitte) nötig.
 7. **Hauptplatinen-Befestigung:** 4 × M3-Löcher (3,2 mm NPTH) bei (4,4),(66,4),(4,66),(66,66) = Lochbild
    62 × 62 mm → Trägerplatte (oder ElectronicsTray entsprechend) mit 4 Stehbolzen.
+
+## Zusatz-Befunde (26.12.2026)
+
+**Display (aus dem Repo, `firmware/README.md`, `firmware/CHANGES.md`, `myoptions.h`):**
+1,3" ST7789, 240 × 240, SPI2 (SCK 18 / MOSI 14), ROTATE_90 (quer), BLK an 3V3.
+Modul-Außenmaß laut Datenblatt (MSP1308 / DM-TFT13-377): **27,78 × 39,22 mm** (hochkant),
+quer also 39,22 × 27,78 mm; aktive Fläche 23,4 × 23,4 mm. Die Parameter `DPW`/`DPH` im
+Repo-CAD (`fiat-radio.solidcraft`) sind genau diese 27,78 / 39,22 mm.
+→ Das v1-Fenster **54 × 27** ist für dieses Modul zu breit (Fensterbreite 54 vs. Modul 39,2 / aktiv 23,4).
+
+**Interferenz-Analyse v1 (`inspect.interference`, gegen \*):** 6 Überschneidungen, davon unbeabsichtigt:
+- `MainHousing` ∩ `KnobLeft` / `KnobRight`: je 911 mm³, X −45…−35,5 bzw. 35,5…45, Z 3…16
+  (Knöpfe durchdringen die 2-mm-Frontwand und die Seitenwand des Gehäuses)
+- `KnobLeft` / `KnobRight` ∩ `ElectronicsTray`: je 254 mm³ (Tray bei Z 8…10 läuft durch die Knöpfe)
+- (gewollt/dekorativ: `FrontPanel` ∩ `OuterTrim` 1803 mm³, `FrontPanel` ∩ `DisplayBezel` 971 mm³)
+
+**Folgen für den Z-Stapel bei unveränderten Knöpfen (Z 3…16, ⌀27 in den Panel-Löchern):**
+Encoder-Schaft (6 mm, 20 mm ab Stirnfläche) in der Knopf-Bohrung → Encoder-Stirnfläche bei Z ≈ 20,
+Gehäuse 20…26,5, Lötstifte bis 30, Adapterplatine 30…31,6, Hauptplatine ab Z ≈ 32,5 → **body_depth ≈ 104**
+(Innen 102). Encoderkörper (X 43,15…54,85) läuft in die Seitenwand (43…45) → Gehäuse schmaler
+(body_width 90 → 86) oder Wand-Aussparung; Adapterplatine muss als Rev 2 in den Panel-Überhang
+(|X| 45…62,5, also ≤ 17 mm breit).
