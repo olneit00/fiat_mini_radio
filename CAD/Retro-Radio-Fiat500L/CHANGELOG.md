@@ -67,3 +67,50 @@ Gehäuse 20…26,5, Lötstifte bis 30, Adapterplatine 30…31,6, Hauptplatine ab
 (Innen 102). Encoderkörper (X 43,15…54,85) läuft in die Seitenwand (43…45) → Gehäuse schmaler
 (body_width 90 → 86) oder Wand-Aussparung; Adapterplatine muss als Rev 2 in den Panel-Überhang
 (|X| 45…62,5, also ≤ 17 mm breit).
+
+## Basis-Entscheidung 26.12.2026: **FiatRadioNeu** ist das richtige Modell
+
+Der Nutzer hat klargestellt: Das richtige Gehäuse ist **FiatRadioNeu** (aus dem Repo,
+`CAD/fiat-radio.solidcraft`), nicht das ältere `Retro-Radio-Fiat500L.solidcraft` aus `C:\Data`.
+`FiatRadioNeu` ist zusätzlich lokal abgelegt:
+- `cad/FiatRadioNeu_v1_original.solidcraft` (md5 `8f2c8b5dc06bb6a3600e427c584d32c2`)
+- `C:\Data\01_CAD\SolidCraft\Retro-Radio-Fiat500L_FiatRadioNeu_v1.solidcraft` (Kopie)
+
+Maße `FiatRadioNeu` (SolidCraft `measure`, 26.12.2026):
+
+| Körper | Maße | Lage |
+|---|---|---|
+| FrontPanel | 105 × 51 × 3 (+4 Pins bis Z 5) | Z −3…0, Pins bei (±42, ±16) |
+| Housing | 95 × 43 × 80, Wand 2 | Z 0…80, **Innenraum 91 × 39 × 80**; Eckblöcke 7×7×3 bei Z 0…3 und 77…80 (|X| 38,5…45,5, |Y| 12,5…19,5) mit 3,2-mm-Löchern |
+| RearPanel | 95 × 43 × 2 (+4 Pins bis Z 75) | Z 80…83 |
+| Front_Chromrahmen | 105 × 51 | Z −4,5…−3 |
+| Drehknopf | ⌀25 × 16 | Z −19…−3, Achse X = −37, Y = 0 (nur links instanziiert) |
+| Chromring | ⌀27 | Z −20,2…−19 |
+| Test_010/020/030 | ⌀10 | Probedrucke (nicht Teil des Radios) |
+
+Parameter: Front 105 × 51 × 3 (PR 5), Kammer 95 × 43 × 80 (Wand 2), Fenster **35 × 31,2** (Displaybezug:
+Modul 39,22 × 27,78 quer / aktiv 23,4 × 23,4), Knopflöcher **⌀7 bei X = ±37** (KS 74), Knopf ⌀25 × 16,
+Schaft ⌀6 / Flachung 4,5 / Einstecktiefe 10, Gewindeeinsatz ⌀4,2, Schraube M3, Montagespiel 0,25.
+
+### Passt die Hauptplatine v03 (70 × 70) in die 80 mm?
+
+**Ja – wenn sie unter den Encodern durchgeschoben wird.** Innen 91 × 39 × 80:
+- X: 70 in 91 → 10,5 mm je Seite (Platine bei X ±35; Eckblöcke erst ab |X| 38,5 → kein Konflikt)
+- Y: 39 hoch; Platine auf 3 mm Abstandshaltern (Y −16,5…−14,9), DevKit-Stapel 13,5 mm → Oberkante ≈ −1,4 → oben ~21 mm frei
+- Z: 80; Platine z. B. **Z 8…78** (2 mm Luft zur Rückwand). Die 8 mm davor reichen für das Displaymodul
+  hinter dem Fenster (Einbautiefe ~5–7 mm). Die Encoder (Körper bei Y ±6, Z 2…8,5) und die
+  Adapterplatinen (vertikal, Unterkante Y ≈ −12…−14) liegen **über** der Platine (deren Oberkante −14,9)
+  → sie dürfen in Z mit der Platine überlappen. Darum sind die 80 mm ausreichend.
+
+Beim Einbau zu beachten:
+1. **Encoder-Adapter Rev 2**: der 30 × 30-Entwurf passt in X (−14…+16 bzw. 14,5…44,5 bei ±37) und Y,
+   aber der JST-Stecker zeigt dann nach oben/unten (Stecker ~12 mm → Wand). Rev 2: schmaler, Encoder
+   ~12 mm vom unteren Platinenrand, J1 zur Gehäusemitte (X).
+2. **Vordere Montageschrauben** (Löcher bei v = 4 → Z ≈ 12) nur von unten in Gewindeeinsätze der
+   Trägerplatte, nicht von oben – sonst Kopf (Ø5,5, 2 mm hoch, Y ≈ −12,9) an der Adapterplatine (Y −12…+19).
+3. **Displayfenster 35 × 31,2** passt nicht ganz zum 1,3"-Modul (quer 39,22 × 27,78): Breite ok (35 < 39,22),
+   Höhe 3,4 mm zu groß (31,2 > 27,78). Vorschlag: 24,6 × 24,6 (aktive Fläche + 0,6) oder 35 × 24,6.
+4. **Trägerplatte**: 4 × M3-Löcher der Platine (Lochbild 62 × 62, 4 mm von den Ecken) → Platte mit 4 Stehbolzen,
+   sitzt auf dem Gehäuseboden (Y −19,5), Z 6…79, X ±44; Platine Z 8…78.
+5. Rückdeckel mit ⌀12-Kabeldurchführung vorhanden; kein Ausschnitt für USB-C im Deckel → USB-Kabel
+   nach innen führen oder Deckelausschnitt ergänzen.
