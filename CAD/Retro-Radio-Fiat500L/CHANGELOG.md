@@ -114,3 +114,32 @@ Beim Einbau zu beachten:
    sitzt auf dem Gehäuseboden (Y −19,5), Z 6…79, X ±44; Platine Z 8…78.
 5. Rückdeckel mit ⌀12-Kabeldurchführung vorhanden; kein Ausschnitt für USB-C im Deckel → USB-Kabel
    nach innen führen oder Deckelausschnitt ergänzen.
+
+## Trägerplatte für die Hauptplatine (v1, 26.12.2026)
+
+Datei: `Traegerplatte_FiatRadioNeu_v1.solidcraft` (+ `.stl`) – im Repo `CAD/Traegerplatte/`, lokal in `cad/`
+und `C:\Data\01_CAD\SolidCraft\`. Gebaut in SolidCraft (run_script), eine Body „Traegerplatte".
+Maße: X ±45,2 · Y −19,5…−14,5 · Z 0,4…79,6 (90,4 × 5,0 × 79,2 mm), Volumen 17 954 mm³.
+
+| Element | Maß | Position |
+|---|---|---|
+| Grundplatte | 90,4 × 2,5 × 79,2 | Y −19,5…−17,0 (liegt auf dem Gehäuseboden), Z 0,4…79,6 |
+| 4 Eck-Aussparungen | 6,9 × 5,1 | X ±(38,3…45,2), Z 0,4…5,5 (vorn) und 74,5…79,6 (hinten) – Platz für die unteren Eckblöcke (7×7×3) + Panel-Pins |
+| 4 Stehbolzen | ⌀8 × 2,5 | X ±31, Z 12 und 74 (= Lochbild 62 × 62 der Platine, 4 mm von den Ecken) |
+| 4 Gewindelöcher | ⌀2,6 × 4,5 tief | mittig in den Bolzen, für M3 selbstschneidend (Plastikschrauben) |
+| Platinenlage | Unterseite Y −14,5, Oberkante −12,9 | Z 8…78 (2 mm Luft zur Rückwand), X ±35 |
+
+**Befestigung der Platte im Gehäuse – ohne Schrauben:** Die Platte liegt auf dem Boden und ist
+*eingefangen*: in Z zwischen Frontplatte (Z 0) und Rückwand (Z 80) (Länge 79,2), in X zwischen den
+Seitenwänden (90,4 in 91), in Y vom Boden. Die 4 Eck-Aussparungen übergreifen die unteren Eckblöcke +
+Panel-Pins → keine Drehung/Verschiebung. Einlegen, dann Front- und Heckpanel montieren. Gegen Klappern:
+zwei Tropfen Heißkleber oder Klebeband. (Die 4 Löcher in den Eckblöcken sind von den Panel-Pins belegt.)
+
+**Druck:** flach liegend drucken (im Slicer um 90° kippen, Bolzen nach oben), 0,2 mm, 2 Wandlinien,
+20–30 % Infill, PETG/PLA, keine Stützen (Bolzen 2,5 mm hoch, ⌀2,6-Löcher als Sacklöcher – ggf. mit 2,6-mm-Bohrer
+nachbohren). K1C-Bauraum (220 × 220) passt.
+
+**Zusammenbau:** Platine mit 4 × M3×8 (Pan Head) von oben auf die Bolzen schrauben (Löcher (4,4), (66,4),
+(4,66), (66,66) in Platinenkoordinaten → X ±31, Z 12/74). Schraubenkopf-Oberkante Y −10,9 → die
+Adapterplatine Rev 2 muss mit ihrer Unterkante ≥ 10,5 mm unter der Encoder-Achse bleiben.
+Encoder-Achsen nach Nutzer-Vorgabe 3 mm weiter innen: X = ±34 (Abstand 68 mm).
