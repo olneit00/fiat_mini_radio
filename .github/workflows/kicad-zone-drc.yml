@@ -1,11 +1,13 @@
-name: KiCad DRC (v03 carrier board)
+name: KiCad DRC (boards)
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'layout/kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb'
+      - 'layout/kicad/*.kicad_pcb'
       - 'layout/kicad/tools/**'
+      - 'layout/kicad/enc_adapter/**.kicad_pcb'
+      - 'layout/kicad/enc_adapter/**.py'
       - '.github/workflows/kicad-zone-drc.yml'
 
 jobs:
@@ -26,25 +28,22 @@ jobs:
       - name: Run KiCad DRC (fails on errors or unconnected items)
         run: |
           mkdir -p build
-          kicad-cli pcb drc --format report \
-            --severity-error \
-            --exit-code-violations \
-            --output build/drc_v03_report.txt \
+          kicad-cli pcb drc --format report --severity-error --exit-code-violations \
+            --output build/drc_carrier_v03.txt \
             layout/kicad/fiat_mini_radio_carrier_v03_routed.kicad_pcb
+          kicad-cli pcb drc --format report --severity-error --exit-code-violations \
+            --output build/drc_enc_adapter.txt \
+            layout/kicad/enc_adapter/enc_adapter.kicad_pcb
 
       - name: Show DRC summary
         if: always()
         run: |
-          if test -f build/drc_v03_report.txt; then
-            cat build/drc_v03_report.txt
-          else
-            echo 'No DRC report produced'
-          fi
+          cat build/drc_carrier_v03.txt build/drc_enc_adapter.txt 2>/dev/null || echo 'No DRC report produced'
 
-      - name: Upload DRC report
+      - name: Upload DRC reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: piper32-v03-drc-report
-          path: build/drc_v03_report.txt
+          name: piper32-drc-reports
+          path: build/
           if-no-files-found: warn
