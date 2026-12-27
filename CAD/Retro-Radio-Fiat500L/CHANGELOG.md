@@ -170,3 +170,18 @@ Für FiatRadioNeu mit Encodern bei **X = ±34** (Nutzer: 3 mm weiter zur Mitte):
 Repo `layout/kicad/enc_adapter/v2/`. Platinengröße **22,0 × 29,0 mm**, EC11E-Schaft bei (11,0; 7,5),
 JST-PH 4P (2,0 mm) zur Gehäusemitte, R/C 0603. Zwei Varianten (R/L, Stecker gespiegelt).
 DRC: 0 Fehler / 0 unverbunden (beide). Gerber-Zips + 1:1-PDF dabei.
+
+## FiatRadioNeu v2 (Frontplatte geändert, 27.12.2026)
+
+Datei `FiatRadioNeu_v2.solidcraft` (Kopie von v1; v1 unverändert). Geändert in SolidCraft:
+- `DW`/`DH` (Displayfenster) 35 × 31,2 → **28,4 × 28,4 mm** (AA 27,72 + 0,34 Rand je Seite), mittig
+- Knopflöcher ⌀7: X = −37/+37 → **−34/+34** (Sketches KnobL/KnobR; Achsabstand 68 mm, wie vom Nutzer vorgegeben)
+- alles andere wie v1 (105 × 51 × 3, Rippen vorn 18×, Eckenradius 5, 4 Pass-Stifte hinten bei ±42/±16)
+- OFFEN: `Drehknopf`/`Chromring`/`DBore` (Einzelteile) stehen im v2-File noch bei X = −37 –
+  ein Verschieben bricht die Kanten-Referenz der Rundung `KnobFront`; vor einem Gesamt-Export neu aufsetzen.
+
+**Druck 27.12.2026 (K1C, PLA „JAYO PLA Meta @K1C"):** STL `FiatRadioNeu_v2_FrontPanel.stl`
+(105 × 51 × 8, 33 784 Dreiecke). Slicer: 0,28 mm, 3 Wandlinien, 15 % Infill, 3 Deckschichten,
+kein Brim, Brücke 80 mm/s, Layerzeit 4 s – **11,17 g / 22 min 50 s**, 29 Layer.
+Ausrichtung: Vorderseite (mit Rippen) auf dem Bett, Stifte oben.
+G-code `FiatRadioNeu_v2_Frontplatte_PLA.gcode` an Moonraker (192.168.178.50:4408, root=gcodes) → Druck gestartet.
