@@ -143,3 +143,30 @@ nachbohren). K1C-Bauraum (220 × 220) passt.
 (4,66), (66,66) in Platinenkoordinaten → X ±31, Z 12/74). Schraubenkopf-Oberkante Y −10,9 → die
 Adapterplatine Rev 2 muss mit ihrer Unterkante ≥ 10,5 mm unter der Encoder-Achse bleiben.
 Encoder-Achsen nach Nutzer-Vorgabe 3 mm weiter innen: X = ±34 (Abstand 68 mm).
+
+## Display-Modul recherchiert (27.12.2026)
+
+DONGKER 113960 = **LCDWiki MSP1541**: 1,54" IPS, ST7789, 240 × 240, 8-Pin SPI, **32,00 × 43,72 mm** PCB,
+~4 mm dick. Daten + CAD in `display/` und im Repo `CAD/Display_MSP1541/`:
+- Maßzeichnung `MSP1541-size.png`, Manual, Spec, Schaltplan (lcdwiki)
+- CAD: **PartReel MSP1541** (CC-BY-4.0): `msp1541.kicad_mod`, `msp1541.kicad_sym`, `msp1541.step`
+  (Fußnote: Footprint hat die Bohrungen X = ±13,86 → 2,14 mm vom Rand; Zeichnung sagt 2,5 mm)
+
+| Merkmal | Wert |
+|---|---|
+| PCB | 32,00 × 43,72 × 1,6 mm |
+| Befestigungslöcher | 4 × ⌀2,0 mm, Mittelpunkt 2,5 mm von links/rechts und 2,5 mm von oben (2,42 von unten) → Raster 27,0 × 38,8 mm |
+| Pin-Reihe | 1,50 mm von oben; Pad 1 (GND) 7,11 mm von links; 2,54 mm Raster → Pads X = 7,11…24,89; ⌀1,7 / Loch ⌀1,0 |
+| Pinfolge | 1 GND · 2 VCC 3,3 V · 3 SCL · 4 SDA · 5 RES · 6 DC · 7 CS · 8 BLK (High = an) |
+| LCD-Glas | 31,52 × 35,10 × 1,90 mm; Unterkante 5,24 mm über PCB-Unterkante |
+| Aktive Fläche | 27,72 × 27,72 mm; 6,45 mm von der PCB-Oberkante; links/rechts 2,14 mm; Mitte 1,55 mm über PCB-Mitte |
+
+**Passt nur quer ins FiatRadioNeu-Gehäuse** (hochkant 43,72 > 39 mm Innenhöhe). Fenster in der Front
+sollte ≈ 28,0 × 28,0 mm sein (AA + 0,14) und auf die AA-Mitte zentriert (1,55 mm Versatz zur Platinenmitte).
+
+## Encoder-Adapter v2 (27.12.2026)
+
+Für FiatRadioNeu mit Encodern bei **X = ±34** (Nutzer: 3 mm weiter zur Mitte): `enc_adapter/v2/` +
+Repo `layout/kicad/enc_adapter/v2/`. Platinengröße **22,0 × 29,0 mm**, EC11E-Schaft bei (11,0; 7,5),
+JST-PH 4P (2,0 mm) zur Gehäusemitte, R/C 0603. Zwei Varianten (R/L, Stecker gespiegelt).
+DRC: 0 Fehler / 0 unverbunden (beide). Gerber-Zips + 1:1-PDF dabei.
